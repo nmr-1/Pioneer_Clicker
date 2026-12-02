@@ -17,13 +17,13 @@ font = pygame.font.Font(None, 48)                  # Default font, size 48, used
 clock = pygame.time.Clock()                        # Controls how fast the game loop runs
 
 # Load the two images the game needs.
-click_img = pygame.image.load("cookie.png")
-logo_img = pygame.image.load("Store.png")
+click_img = pygame.image.load("tree.png")
+logo_img = pygame.image.load("bunny.png")
 
 # A "rect" is a rectangle that holds the position and size of an image.
 # We use rects to know where to draw images and to detect mouse clicks.
-click_rect = click_img.get_rect(topleft=(150, 30))   # Pete sits near the top of the window
-logo_rect = logo_img.get_rect(topleft=(180, 540))    # Logo sits below the text
+click_rect = click_img.get_rect(topleft=(50, 100)) # Pete sits near the top of the window
+logo_rect = logo_img.get_rect(topleft=(350, 150)) # Logo sits below the text
 
 # === GAME VARIABLES ===
 score = 0     # How many points the player has earned
@@ -55,16 +55,16 @@ while running:
 
     # --- Draw everything to the screen ---
     # Always fill the background first, otherwise old frames stay visible.
-    screen.fill((255, 255, 255))                   # White background. Colors are (Red, Green, Blue).
+    screen.fill((125, 180, 255))          # White background. Colors are (Red, Green, Blue).
 
     # blit means "paste this image onto the screen at this position".
     screen.blit(click_img, click_rect)
 
     # font.render turns a string into a text image. Then we blit it onto the screen.
     # The True means "smooth the edges". (0, 0, 0) is black.
-    screen.blit(font.render(f"Score: {score}", True, (0, 0, 0)), (200, 360))
-    screen.blit(font.render(f"PPC: {ppc}", True, (0, 0, 0)), (200, 410))
-    screen.blit(font.render(f"Upgrade: {cost}", True, (0, 0, 0)), (200, 460))
+    screen.blit(font.render(f"Score: {score}", True, (0, 0, 255)),(200,360))
+    screen.blit(font.render(f"PPC: {ppc}", True, (0, 255, 0)), (200, 410))
+    screen.blit(font.render(f"Upgrade: {cost}", True, (255, 0, 0)), (200, 460))
 
     # Only show the logo (the upgrade button) when the player can afford it.
     if score >= cost:
